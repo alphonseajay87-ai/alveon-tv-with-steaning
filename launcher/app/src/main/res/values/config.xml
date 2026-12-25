@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Launcher configuration. Edit this file, then rebuild the APK (see README).
+  Package names: on the TV run `pm list packages` (tools/tv.py 'pm list packages').
+-->
+<resources>
+
+    <!--
+      The default dock row, left to right. On the projector you can change it any time: long-press a dock tile to
+      move it, replace it with another app, or reset to this list. Each item is an app package, "label:Name"
+      (matches the name shown for the app) or a built-in token: @stream (ALVéON Stream), @settings (system Settings), @inputs (HDMI) and
+      @shortcuts (projector shortcuts). Apps that are not installed are skipped and their slot is filled by
+      another app. Keep the total equal to `columns` below.
+    -->
+    <string-array name="dock_apps">
+        <item>@stream</item>
+        <item>com.google.android.youtube.tv</item>
+        <item>com.netflix.ninja</item>
+        <item>com.netflix.mediaclient</item>
+        <item>label:Netflix</item>
+        <item>org.videolan.vlc</item>
+        <item>label:VLC</item>
+        <item>com.android.chrome</item>
+        <item>label:Chrome</item>
+        <item>label:App Store</item>
+        <item>@inputs</item>
+    </string-array>
+
+    <!-- Apps never shown as tiles (e.g. the Live TV app, which the Inputs menu already covers). -->
+    <string-array name="hidden_apps">
+        <item>com.mediatek.wwtv.tvcenter</item>
+        <item>com.mitv.gallery</item>
+    </string-array>
+
+    <!-- The TV's Live TV / tuner app, offered at the end of the Inputs menu. Leave empty to omit. -->
+    <string name="live_tv_package" translatable="false">com.mediatek.wwtv.tvcenter</string>
+
+    <!-- Your own wordmark, shown small and thin at the top left. Change the text to whatever you like. -->
+    <string name="brand_name" translatable="false">ALVéON TV</string>
+
+    <!-- Country for the YouTube and Netflix previews (two-letter code, e.g. FR, GB, US). The previews need free API
+         keys (YouTube Data API, TMDB) added at build time; without them the home screen simply shows no previews. -->
+    <string name="youtube_region" translatable="false">FR</string>
+
+    <!-- Language of the Netflix preview titles, e.g. fr-FR, en-GB, en-US. -->
+    <string name="tmdb_language" translatable="false">fr-FR</string>
+
+    <!-- Tiles per row in the grid; the dock always has this many slots. -->
+    <integer name="columns">6</integer>
+</resources>

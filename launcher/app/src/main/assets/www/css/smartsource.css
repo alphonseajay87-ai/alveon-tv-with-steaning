@@ -1,0 +1,41 @@
+#smartsource-player {
+  width: 100%;
+  background: #08080a;
+  color: #fff;
+}
+
+.smartsource-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+}
+
+.smartsource-toolbar label {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #aaa;
+}
+
+#smartsource-select {
+  background: #19191e;
+  color: white;
+  border: 1px solid #38383f;
+  border-radius: 8px;
+  padding: 9px 12px;
+}
+
+#smartsource-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: #000;
+}
+
+#smartsource-status {
+  padding: 8px 12px;
+  color: #aaa;
+  font-size: 12px;
+}

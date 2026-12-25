@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Built-in TMDB key (free, read-only). A TMDB_API_KEY GitHub secret, when set, takes priority. -->
+<resources>
+    <string name="tmdb_api_key_builtin" translatable="false">ec21e330efd2aeaa592e023e9cd18c64</string>
+</resources>

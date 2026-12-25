@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ALVéON</title>
+<meta name="theme-color" content="#07070b">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/smartsource.css">
+<script src="config.js"></script>
+</head>
+<body data-device="laptop">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="gooF"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9"/></filter></defs></svg>
+<div id="app"></div>
+
+<div id="player" class="player hidden" aria-label="Player">
+  <video id="video" playsinline preload="auto"></video>
+  <div class="p-shade"></div>
+  <div class="p-top">
+    <button class="pbtn" id="p-back" data-nav aria-label="Back">&#8592;</button>
+    <div class="p-title"><b id="p-title"></b><span id="p-sub"></span></div>
+  </div>
+  <div class="p-spinner hidden" id="p-spinner"><i></i></div>
+  <div class="p-error hidden" id="p-error"><p id="p-error-text"></p><button class="btn" id="p-retry" data-nav>Try again</button></div>
+  <div class="p-skip hidden" id="p-skip"><button class="btn glass" id="p-skip-btn" data-nav>Skip intro</button></div>
+  <div class="p-next hidden" id="p-next"><button class="btn glass" id="p-next-btn" data-nav>Next episode &#8594;</button></div>
+  <div class="p-bottom" id="p-bottom">
+    <div class="seekrow">
+      <span id="p-cur">0:00</span>
+      <div class="seek"><div class="seek-buf" id="p-buf"></div><div class="seek-fill" id="p-fill"></div>
+        <input id="p-seek" type="range" min="0" max="1000" value="0" step="1" data-nav aria-label="Seek"></div>
+      <span id="p-dur">0:00</span>
+    </div>
+    <div class="prow">
+      <button class="pbtn" id="p-play" data-nav aria-label="Play or pause"><span class="sw"><svg class="sa" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l14-8z"/></svg><svg class="sb" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></span></button>
+      <button class="pbtn" id="p-b10" data-nav aria-label="Back 10 seconds">&#8634;10</button>
+      <button class="pbtn" id="p-f10" data-nav aria-label="Forward 10 seconds">10&#8635;</button>
+      <button class="pbtn" id="p-mute" data-nav aria-label="Mute"><span class="sw"><svg class="sa" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg><svg class="sb" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9zm11.5.5 5 5 1.5-1.5-5-5zm5-1.5-5 5 1.5 1.5 5-5z"/></svg></span></button>
+      <span class="grow"></span>
+      <button class="pbtn txt" id="p-audio" data-nav>Audio</button>
+      <button class="pbtn txt" id="p-subs" data-nav>Subtitles</button>
+      <button class="pbtn txt" id="p-qual" data-nav>Auto</button>
+      <button class="pbtn" id="p-full" data-nav aria-label="Full screen">&#9974;</button>
+    </div>
+  </div>
+  <div class="p-menu hidden" id="p-menu"></div>
+</div>
+
+<div id="splayer" class="splayer hidden" aria-label="Player">
+  <div class="sp-top">
+    <button class="pbtn" id="sp-back" aria-label="Back">&#8592;</button>
+    <div class="sp-title"><b id="sp-title"></b><span id="sp-sub"></span></div>
+    <button class="btn glass hidden" id="sp-next">Next episode &#8594;</button>
+  </div>
+  <div id="smartsource-player">
+    <div class="smartsource-toolbar">
+      <label for="smartsource-select">PLAYBACK SOURCE</label>
+      <select id="smartsource-select"></select>
+      <select id="sp-nxlang" aria-label="Audio language"><option value="en">English</option><option value="fr">Français</option></select>
+      <select id="sp-nxsub" aria-label="Subtitles"><option value="off">Subs: off</option><option value="en">Subs: English</option><option value="fr">Subs: Français</option></select>
+      <select id="sp-lang" class="hidden" aria-label="Audio language"><option value="sub">Sub</option><option value="dub">Dub</option></select>
+      <label class="sp-block"><input type="checkbox" id="sp-block"> Strict pop-up block</label>
+    </div>
+    <iframe
+      id="smartsource-frame"
+      title="ALVéON+ Playback"
+      allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+      allowfullscreen
+      referrerpolicy="no-referrer"
+    ></iframe>
+    <p id="smartsource-status" role="status">Select a playback source.</p>
+  </div>
+  <p class="sp-tip">Pop-up ads come from the video source, not this site. Best fix: use the Brave browser or add the uBlock Origin extension. You can also pick another source in the dropdown. Strict pop-up block stops new tabs but some sources then refuse to play, so keep it off unless a source works with it.</p>
+</div>
+
+<div id="sheet" class="sheet hidden"></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<script src="js/catalog.js" defer></script>
+<script src="js/smartsource.js" defer></script>
+<script src="js/tv-bridge.js" defer></script>
+<script src="js/static-mode.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
